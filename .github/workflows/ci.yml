@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test-and-train:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint
+        run: flake8 src api tests --max-line-length=100
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Download and clean data
+        run: python -m src.data_utils
+
+      - name: Run EDA
+        run: python -m src.eda
+
+      - name: Train model
+        run: python -m src.train
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlops-artifacts
+          path: |
+            data/processed
+            reports
+            models
+            mlruns
