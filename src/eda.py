@@ -29,9 +29,12 @@ def main():
     plt.savefig(FIG_DIR / "class_balance.png", dpi=200)
     plt.close()
 
-    numeric_cols = [col for col in 
-                    ["age", "trestbps", "chol", "thalach", "oldpeak"]
-                     if col in df.columns]
+    numeric_cols = [
+        col
+        for col in ["age", "trestbps", "chol", "thalach", "oldpeak"]
+        if col in df.columns
+    ]
+
     df[numeric_cols].hist(figsize=(12, 8), bins=20)
     plt.suptitle("Numeric Feature Histograms")
     plt.tight_layout()
@@ -61,4 +64,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
