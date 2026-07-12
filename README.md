@@ -364,50 +364,35 @@ GitHub Actions automatically performs:
 
 ---
 
-# Screenshots
+## Screenshots
 
 ### Swagger API
 
-```
-![](Report\Swagger_API_main.png)
-```
+![Swagger API](Report/Swagger_API_main.png)
 
 ### MLflow
 
-```
-![](Report\mlfow_exp_page.png)
-```
+![MLflow](Report/mlfow_exp_page.png)
 
 ### Docker
 
-```
-![](Report\docker_ps_for_all.png)
-```
+![Docker](Report/docker_ps_for_all.png)
 
 ### Kubernetes
 
-```
-![](Report\Kubernetes_docker_UI.png)
-```
+![Kubernetes](Report/Kubernetes_docker_UI.png)
 
 ### Prometheus
 
-```
-![](Report\Prometheus_dashboard.png)
-```
+![Prometheus](Report/Prometheus_dashboard.png)
 
 ### Grafana
 
-```
-![](Report\Grafana_dashboard.png)
-```
+![Grafana](Report/Grafana_dashboard.png)
 
 ### GitHub Actions
 
-```
-![](Report\github_action.png)
-```
-
+![GitHub Actions](Report/github_action.png)
 ---
 
 
